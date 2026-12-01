@@ -6,4 +6,5 @@
   <Project Path="Shared/Shared.csproj" Id="117063e6-8a08-4771-bece-1888c0450053" />
   <Project Path="View_ConsoleApp/View_ConsoleApp.csproj" />
   <Project Path="View_WinForms/View_WinForms.csproj" />
+  <Project Path="View_WPF/View_WPF.csproj" Id="35948266-fd61-4e6c-9e21-a6b1af58131d" />
 </Solution>
