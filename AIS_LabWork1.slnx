@@ -4,6 +4,7 @@
   <Project Path="Model/Model.csproj" />
   <Project Path="Presenter/Presenter.csproj" Id="bf918c94-05aa-46f3-b7f6-adc005d06d93" />
   <Project Path="Shared/Shared.csproj" Id="117063e6-8a08-4771-bece-1888c0450053" />
+  <Project Path="ViewModel/ViewModel.csproj" Id="895203e3-b4d2-4feb-b665-09cd88bf7dc0" />
   <Project Path="View_ConsoleApp/View_ConsoleApp.csproj" />
   <Project Path="View_WinForms/View_WinForms.csproj" />
   <Project Path="View_WPF/View_WPF.csproj" Id="35948266-fd61-4e6c-9e21-a6b1af58131d" />
