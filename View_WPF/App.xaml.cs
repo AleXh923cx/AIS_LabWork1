@@ -1,4 +1,6 @@
 ﻿using System.Windows;
+using ViewModel;
+using Shared;
 
 namespace View_WPF
 {
@@ -10,10 +12,6 @@ namespace View_WPF
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-
-            var mainWindow = new MainWindow();
-            MainWindow = mainWindow;
-            mainWindow.Show();
         }
     }
 }
