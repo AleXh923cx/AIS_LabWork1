@@ -3,8 +3,8 @@ using ViewModel;
 
 namespace View_WPF
 {
-    public class ViewManager
+    public class ViewManager : IViewManager
     {
-        
+
     }
 }

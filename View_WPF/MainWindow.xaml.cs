@@ -17,7 +17,7 @@ namespace View_WPF
     /// <summary>
     /// Логика взаимодействия для MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindow : ViewBase
     {
         public MainWindow()
         {
