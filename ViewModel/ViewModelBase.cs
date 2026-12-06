@@ -8,7 +8,7 @@ namespace ViewModel
     /// <summary>
     /// Базовый класс модели представления, реализующий <see cref="INotifyPropertyChanged"/>.
     /// </summary>
-    public abstract class ViewModel : INotifyPropertyChanged
+    public abstract class ViewModelBase : INotifyPropertyChanged
     {
         /// <summary>
         /// Возникает при изменении значения свойства.
