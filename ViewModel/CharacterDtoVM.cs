@@ -7,7 +7,7 @@ namespace ViewModel
     /// <summary>
     /// DTO модели представлении персонажа
     /// </summary>
-    public class CharacterDtoViewModel : INotifyPropertyChanged
+    public class CharacterDtoVM : INotifyPropertyChanged
     {
         private readonly CharacterDto _dto;
 
@@ -16,7 +16,7 @@ namespace ViewModel
         /// </summary>
         public CharacterDto Dto => _dto;
 
-        public CharacterDtoViewModel(CharacterDto dto)
+        public CharacterDtoVM(CharacterDto dto)
         {
             _dto = dto;
         }
