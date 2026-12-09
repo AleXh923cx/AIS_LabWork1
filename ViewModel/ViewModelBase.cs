@@ -16,6 +16,16 @@ namespace ViewModel
         public event PropertyChangedEventHandler? PropertyChanged;
 
         /// <summary>
+        /// Запрос на открытие другой ViewModel.
+        /// </summary>
+        public event Action<ViewModelBase>? OpenRequested;
+
+        /// <summary>
+        /// Запрос на закрытие текущей ViewModel.
+        /// </summary>
+        public event Action<ViewModelBase>? CloseRequested;
+
+        /// <summary>
         /// Вызывает событие <see cref="PropertyChanged"/> для указанного свойства.
         /// </summary>
         /// <param name="name">Имя изменившегося свойства.</param>
@@ -44,6 +54,40 @@ namespace ViewModel
             field = value;
             OnPropertyChanged(name);
             return true;
+        }
+
+        /// <summary>
+        /// Запросить открытие другой ViewModel.
+        /// </summary>
+        /// <param name="viewModel">Модель представления.</param>
+        protected void RequestOpen(ViewModelBase viewModel)
+        {
+            if (viewModel is null)
+                throw new ArgumentNullException(nameof(viewModel));
+
+            OpenRequested?.Invoke(viewModel);
+        }
+
+        /// <summary>
+        /// Запросить закрытие текущей ViewModel.
+        /// </summary>
+        protected void RequestClose()
+        {
+            CloseRequested?.Invoke(this);
+        }
+
+        /// <summary>
+        /// Инициализация ViewModel. Вызывается менеджером до показа View.
+        /// </summary>
+        public virtual void Initialize()
+        {
+        }
+
+        /// <summary>
+        /// Освобождение ресурсов / завершение работы ViewModel.
+        /// </summary>
+        public virtual void Close()
+        {
         }
     }
 }

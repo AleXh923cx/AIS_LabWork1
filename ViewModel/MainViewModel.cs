@@ -16,5 +16,15 @@ namespace ViewModel
         {
             _model = model;
         }
+
+        public void EditCharacter()
+        {
+            RequestOpen(new CharacterEditViewModel(_model));
+        }
+
+        public void Close()
+        {
+            RequestClose();
+        }
     }
 }
