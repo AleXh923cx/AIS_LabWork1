@@ -5,7 +5,10 @@ using Shared;
 namespace ViewModel
 {
     /// <summary>
-    /// Менеджер модели представления
+    /// Менеджер модели вьюхи.
+    /// Хранит <see cref="IModel"/>, создаёт ViewModel, подписывается на её запросы
+    /// открытия/закрытия, вызывает инициализацию и оповещает подписчиков
+    /// (<see cref="ViewModelCreated"/> / <see cref="ViewModelClosed"/>).
     /// </summary>
     public class ViewModelManager
     {
@@ -14,12 +17,12 @@ namespace ViewModel
         /// <summary>
         /// Возникает после создания и инициализации ViewModel.
         /// </summary>
-        public event EventHandler<ViewModelBase>? ViewModelCreated;
+        public event Action<ViewModelBase>? ViewModelCreated;
 
         /// <summary>
         /// Возникает после закрытия ViewModel.
         /// </summary>
-        public event EventHandler<ViewModelBase>? ViewModelClosed;
+        public event Action<ViewModelBase>? ViewModelClosed;
 
         public ViewModelManager(IModel model)
         {
@@ -27,13 +30,19 @@ namespace ViewModel
         }
 
         /// <summary>
-        /// Показывает главный модель представления
+        /// Создаёт и открывает главную модель вьюхи.
         /// </summary>
         public void ShowMainViewModel()
         {
             OpenViewModel(new MainViewModel(_model));
         }
 
+        /// <summary>
+        /// Открывает указанную ViewModel: подписывается на её запросы,
+        /// инициализирует его и только после
+        /// этого поднимает <see cref="ViewModelCreated"/>.
+        /// </summary>
+        /// <param name="viewModel">Открываемая модель вьюхи.</param>
         private void OpenViewModel(ViewModelBase viewModel)
         {
             if (viewModel is null)
@@ -44,19 +53,34 @@ namespace ViewModel
 
             viewModel.Initialize();
 
-            ViewModelCreated?.Invoke(this, viewModel);
+            ViewModelCreated?.Invoke(viewModel);
         }
 
+        /// <summary>
+        /// Обработчик запроса на открытие другой ViewModel.
+        /// </summary>
+        /// <param name="viewModel">Запрошенная модель вьюхи.</param>
         private void OnOpenRequested(ViewModelBase viewModel)
         {
             OpenViewModel(viewModel);
         }
 
+        /// <summary>
+        /// Обработчик запроса на закрытие ViewModel.
+        /// </summary>
+        /// <param name="viewModel">Закрываемая модель вьюхи</param>
         private void OnCloseRequested(ViewModelBase viewModel)
         {
             CloseViewModel(viewModel);
         }
 
+        /// <summary>
+        /// Закрывает ViewModel: отписывается от её запросов, вызывает
+        /// <see cref="ViewModelBase.Close"/> для освобождения ресурсов
+        /// и поднимает <see cref="ViewModelClosed"/>.
+        /// </summary>
+        /// <typeparam name="TViewModel">Тип модели вьюхи.</typeparam>
+        /// <param name="viewModel">Закрываемая модель вьюхи.</param>
         public void CloseViewModel<TViewModel>(TViewModel viewModel) where TViewModel : ViewModelBase
         {
             if (viewModel is null)
@@ -67,7 +91,7 @@ namespace ViewModel
 
             viewModel.Close();
 
-            ViewModelClosed?.Invoke(this, viewModel);
+            ViewModelClosed?.Invoke(viewModel);
         }
     }
 }

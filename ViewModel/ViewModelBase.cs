@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 namespace ViewModel
 {
     /// <summary>
-    /// Базовый класс модели представления, реализующий <see cref="INotifyPropertyChanged"/>.
+    /// Базовый класс модели вьюхи, реализующий <see cref="INotifyPropertyChanged"/>.
     /// </summary>
     public abstract class ViewModelBase : INotifyPropertyChanged
     {
@@ -59,7 +59,7 @@ namespace ViewModel
         /// <summary>
         /// Запросить открытие другой ViewModel.
         /// </summary>
-        /// <param name="viewModel">Модель представления.</param>
+        /// <param name="viewModel">Модель вьюхи.</param>
         protected void RequestOpen(ViewModelBase viewModel)
         {
             if (viewModel is null)
@@ -85,6 +85,9 @@ namespace ViewModel
 
         /// <summary>
         /// Освобождение ресурсов / завершение работы ViewModel.
+        /// Вызывается менеджером ПОСЛЕ того, как окно решено закрыть.
+        /// Не должен отправлять OpenRequested/CloseRequested - иначе рекурсия.
+        /// Переопределяйте только для отписок и очистки.
         /// </summary>
         public virtual void Close()
         {
