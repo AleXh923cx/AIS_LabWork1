@@ -15,6 +15,9 @@ namespace View_WPF
         private ViewModelManager? _viewModelManager;
         private ViewManager? _viewManager;
 
+        /// <summary>
+        /// Собирает зависимости и запускает приложение через ViewModelManager.
+        /// </summary>
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
@@ -29,10 +32,14 @@ namespace View_WPF
 
             _viewModelManager.ViewModelCreated += _viewManager.OnViewModelCreated;
             _viewModelManager.ViewModelClosed += _viewManager.OnViewModelClosed;
+            _viewManager.ViewClosedByUser += viewModel => _viewModelManager.CloseViewModel(viewModel);
 
             _viewModelManager.ShowMainViewModel();
         }
 
+        /// <summary>
+        /// Освобождает контейнер зависимостей при выходе.
+        /// </summary>
         protected override void OnExit(ExitEventArgs e)
         {
             _kernel?.Dispose();

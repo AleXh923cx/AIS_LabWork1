@@ -1,41 +1,40 @@
-﻿using System;
-using System.Windows;
+﻿using System.Windows;
 using ViewModel;
 
 namespace View_WPF
 {
     /// <summary>
-    /// Менеджер окон. Сопоставляет ViewModel с окном и управляет
-    /// жизненным циклом пар ViewModel - Window.
+    /// Менеджер окон. Сопоставляет ViewModel с окном и управляет их жизненным циклом.
     /// </summary>
     public class ViewManager
     {
-        /// <summary>
-        /// Открытые пары ViewModel - Window.
-        /// </summary>
-        private readonly Dictionary<ViewModelBase, ViewBase> _factories = new();
+        private readonly Dictionary<ViewModelBase, ViewBase> _windows = new();
 
         /// <summary>
-        /// Обработчик события <see cref="ViewModelManager.ViewModelCreated"/>.
-        /// Создаёт окно для ViewModel, устанавливает <see cref="DataContext"/>,
-        /// сохраняет пару и показывает окно (главное - через Show, диалоговое - через ShowDialog).
+        /// Возникает, когда пользователь закрыл окно кнопкой закрытия.
         /// </summary>
-        /// <param name="viewModel">Модель вьюхи.</param>
+        public event Action<ViewModelBase>? ViewClosedByUser;
+
+        /// <summary>
+        /// Создаёт окно для ViewModel, связывает их и показывает окно.
+        /// </summary>
+        /// <param name="viewModel">Уже инициализированная модель представления.</param>
         public void OnViewModelCreated(ViewModelBase viewModel)
         {
             if (viewModel is null)
                 throw new ArgumentNullException(nameof(viewModel));
 
-            if (_factories.ContainsKey(viewModel))
+            if (_windows.ContainsKey(viewModel))
                 return;
 
             var (window, isDialog) = CreateWindow(viewModel);
-
             window.DataContext = viewModel;
-            _factories[viewModel] = window;
+            _windows[viewModel] = window;
+            window.Closed += (_, _) => OnWindowClosed(viewModel);
 
             if (isDialog)
             {
+                window.Owner = Application.Current.MainWindow;
                 window.ShowDialog();
             }
             else
@@ -46,36 +45,35 @@ namespace View_WPF
         }
 
         /// <summary>
-        /// Обработчик события <see cref="ViewModelManager.ViewModelClosed"/>.
-        /// Находит окно по ViewModel, удаляет пару из словаря и закрывает окно.
-        /// Если окна нет - обработка завершается.
+        /// Удаляет связь из словаря и закрывает окно по запросу ViewModel.
         /// </summary>
-        /// <param name="viewModel">Закрываемая модель представления.</param>
+        /// <param name="viewModel">Модель представления, которую нужно закрыть.</param>
         public void OnViewModelClosed(ViewModelBase viewModel)
         {
             if (viewModel is null)
                 throw new ArgumentNullException(nameof(viewModel));
 
-            if (!_factories.TryGetValue(viewModel, out var factory))
+            if (!_windows.TryGetValue(viewModel, out ViewBase? window))
                 return;
 
-            _factories.Remove(viewModel);
-
-            factory.Close();
+            _windows.Remove(viewModel);
+            window.Close();
         }
 
-        /// <summary>
-        /// Сопоставляет ViewModel с окном через pattern matching.
-        /// </summary>
-        /// <param name="viewModel">Модель вьюхи</param>
-        /// <returns>
-        /// Созданное окно и признак того, что его нужно открывать как диалог.
-        /// </returns>
+        private void OnWindowClosed(ViewModelBase viewModel)
+        {
+            if (_windows.Remove(viewModel))
+                ViewClosedByUser?.Invoke(viewModel);
+        }
+
         private static (ViewBase window, bool isDialog) CreateWindow(ViewModelBase viewModel)
         {
             return viewModel switch
             {
-                MainViewModel => (new MainWindow(), false)
+                MainViewModel => (new MainWindow(), false),
+                CharacterEditViewModel => (new CharacterEditWindow(), true),
+                FilterViewModel => (new FilterWindow(), true),
+                _ => throw new NotSupportedException("Для этой ViewModel не зарегистрировано окно.")
             };
         }
     }

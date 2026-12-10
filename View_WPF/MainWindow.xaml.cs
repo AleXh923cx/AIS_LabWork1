@@ -19,6 +19,9 @@ namespace View_WPF
     /// </summary>
     public partial class MainWindow : ViewBase
     {
+        /// <summary>
+        /// Инициализирует элементы главного окна.
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();

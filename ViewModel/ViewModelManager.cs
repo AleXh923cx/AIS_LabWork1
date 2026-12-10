@@ -24,6 +24,10 @@ namespace ViewModel
         /// </summary>
         public event Action<ViewModelBase>? ViewModelClosed;
 
+        /// <summary>
+        /// Создаёт менеджер, работающий с указанной моделью.
+        /// </summary>
+        /// <param name="model">Модель предметной области.</param>
         public ViewModelManager(IModel model)
         {
             _model = model;

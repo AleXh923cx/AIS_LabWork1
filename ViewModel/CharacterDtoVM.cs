@@ -16,11 +16,16 @@ namespace ViewModel
         /// </summary>
         public CharacterDto Dto => _dto;
 
+        /// <summary>
+        /// Создаёт DTO представления поверх обычного DTO персонажа.
+        /// </summary>
+        /// <param name="dto">Данные персонажа.</param>
         public CharacterDtoVM(CharacterDto dto)
         {
             _dto = dto;
         }
 
+        /// <summary>Идентификатор персонажа.</summary>
         public int Id
         {
             get => _dto.Id;
@@ -34,6 +39,7 @@ namespace ViewModel
             }
         }
 
+        /// <summary>Имя персонажа.</summary>
         public string Name
         {
             get => _dto.Name;
@@ -47,6 +53,7 @@ namespace ViewModel
             }
         }
 
+        /// <summary>Вид персонажа.</summary>
         public string Genus
         {
             get => _dto.Genus;
@@ -60,6 +67,7 @@ namespace ViewModel
             }
         }
 
+        /// <summary>Возраст персонажа.</summary>
         public int Age
         {
             get => _dto.Age;
@@ -74,10 +82,18 @@ namespace ViewModel
             }
         }
 
+        /// <summary>Уровень, вычисляемый из возраста.</summary>
         public int Level => _dto.Level;
 
+        /// <summary>
+        /// Возникает после изменения свойства DTO.
+        /// </summary>
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        /// <summary>
+        /// Сообщает представлению об изменении свойства.
+        /// </summary>
+        /// <param name="propertyName">Имя свойства; по умолчанию подставляется компилятором.</param>
         protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
