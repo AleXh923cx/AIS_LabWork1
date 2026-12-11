@@ -13,6 +13,7 @@ namespace ViewModel
         private readonly EventHandler<string> _errorOccurredHandler;
         private readonly EventHandler<OperationResult> _operationSucceededHandler;
         private string? _lastError;
+        private string _ageText;
 
         /// <summary>
         /// Создаёт модель добавления или редактирования персонажа.
@@ -30,6 +31,8 @@ namespace ViewModel
 
             Character = new CharacterDtoVM(dto);
             Title = _isEdit ? "Изменение персонажа" : "Добавление персонажа";
+
+            _ageText = Character.Age.ToString();
 
             _errorOccurredHandler = (_, message) => LastError = message;
             _operationSucceededHandler = (_, result) =>
@@ -51,6 +54,15 @@ namespace ViewModel
         /// Заголовок окна добавления или изменения.
         /// </summary>
         public string Title { get; }
+
+        /// <summary>
+        /// Введённый пользователем возраст. В DTO переносится только после успешной валидации.
+        /// </summary>
+        public string AgeText
+        {
+            get => _ageText;
+            set => Set(ref _ageText, value);
+        }
 
         /// <summary>
         /// Текст ошибки сохранения.
@@ -88,6 +100,20 @@ namespace ViewModel
         private void Save()
         {
             LastError = null;
+
+            if (!Validation.TryParseAge(AgeText, out int age, out string ageError))
+            {
+                LastError = ageError;
+                return;
+            }
+
+            if (!Validation.ValidateCharacter(Character.Name, Character.Genus, age, out string characterError))
+            {
+                LastError = characterError;
+                return;
+            }
+
+            Character.Age = age;
 
             if (_isEdit)
                 _model.Update(Character.Dto);

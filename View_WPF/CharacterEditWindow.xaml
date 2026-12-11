@@ -30,7 +30,7 @@
 
         <TextBlock Grid.Row="2" Grid.Column="0" Text="Возраст" VerticalAlignment="Center" Margin="0,0,0,10"/>
         <TextBox Grid.Row="2" Grid.Column="1"
-                 Text="{Binding Character.Age, UpdateSourceTrigger=PropertyChanged}"
+                 Text="{Binding AgeText, UpdateSourceTrigger=PropertyChanged}"
                  Margin="0,0,0,10" Padding="4"/>
 
         <TextBlock Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2"
